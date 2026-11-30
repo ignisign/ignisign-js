@@ -42,6 +42,20 @@
   },
   "resolutions": {
     "fast-uri": ">=3.1.9 <4",
-    "follow-redirects": ">=1.16.2 <2"
+    "follow-redirects": ">=1.16.3 <2"
+  },
+  "overrides": {
+    "fast-uri@<2.4.8": "2.4.8",
+    "fast-uri@>=3.0.0 <3.1.9": "3.1.9",
+    "fast-uri@>=4.0.0 <4.2.3": "4.2.3",
+    "follow-redirects@<1.16.3": "1.16.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "fast-uri@<2.4.8": "2.4.8",
+      "fast-uri@>=3.0.0 <3.1.9": "3.1.9",
+      "fast-uri@>=4.0.0 <4.2.3": "4.2.3",
+      "follow-redirects@<1.16.3": "1.16.3"
+    }
   }
 }
