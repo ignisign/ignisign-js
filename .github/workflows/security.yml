@@ -38,6 +38,14 @@ jobs:
       - name: Check for high/critical vulnerabilities
         run: |
           AUDIT_OUTPUT=$(yarn audit --level high --json 2>/dev/null || true)
+
+          # A completed audit always prints an auditSummary line. Without one the audit did not run
+          # (registry or network error), so fail instead of reporting zero vulnerabilities.
+          if [[ "$AUDIT_OUTPUT" != *'"type":"auditSummary"'* ]]; then
+            echo "::error::yarn audit did not complete, so the dependencies were not audited"
+            exit 1
+          fi
+
           HIGH_VULNS=$(echo "$AUDIT_OUTPUT" | grep -c '"severity":"high"' || true)
           CRITICAL_VULNS=$(echo "$AUDIT_OUTPUT" | grep -c '"severity":"critical"' || true)
           
